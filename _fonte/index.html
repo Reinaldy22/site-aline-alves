@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O meu pai me disse · Aline Alves</title>
+<meta name="description" content="O meu pai me disse, livro infantil de Aline Alves sobre os valores que um pai ensina. Ilustrado por Quel Fernandes.">
+<script>document.documentElement.classList.add("js");if("scrollRestoration" in history)history.scrollRestoration="manual";if(!location.hash)scrollTo(0,0)</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Delius+Unicase:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* cores do portfólio */
+    --azul:#0393C2;
+    --amarelo:#F6D559;
+    --rosa:#FF66C3;
+    --lilas:#CCA8DE;
+    --ciano:#5CE1E6;
+    --verde:#D0FFB6;
+    --vermelho:#A8323E;
+    --branco:#FFFFFF;
+    --ease-out:cubic-bezier(.23,1,.32,1);
+    --book:min(54vh, 34vw, 470px);
+    --titulo:"Delius Unicase", "DM Sans", system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:auto}
+  body{background:var(--azul);color:var(--branco);font-family:"DM Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3{font-family:var(--titulo);font-weight:700;letter-spacing:-.01em;line-height:1.02}
+  p{line-height:1.6}
+  /* regra do site: nenhuma palavra sozinha na última linha, sem hífen; títulos com linhas equilibradas;
+     textos longos justificados */
+  p,blockquote,dd,li{text-wrap:pretty;hyphens:manual;-webkit-hyphens:manual}
+  h1,h2,h3,.curto{text-wrap:balance}
+  .just{text-align:justify;text-align-last:left}
+  @media (max-width:820px){ .just{text-align:left} }
+
+  /* ---------- nav ---------- */
+  .nav{position:fixed;inset:0 0 auto 0;z-index:50;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
+    padding:30px clamp(20px,4vw,56px) 18px;transition:background-color .35s ease, box-shadow .35s ease}
+  .nav.solid{background:rgba(3,147,194,.94);box-shadow:0 1px 0 rgba(255,255,255,.18);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  .links{display:flex;gap:clamp(14px,2vw,28px);font-size:clamp(14px,1.18vw,15.5px);font-weight:500;white-space:nowrap}
+  .links a{opacity:.82;transition:opacity .2s ease}
+  @media (hover:hover) and (pointer:fine){.links a:hover{opacity:1}}
+  .brand{font-family:var(--titulo);font-weight:700;font-size:clamp(26px,2.6vw,38px);letter-spacing:-.01em;text-align:center}
+  .nav-right{display:flex;justify-content:flex-end;gap:10px}
+  .btn svg{width:17px;height:17px;flex:none}
+  .btn{display:inline-flex;align-items:center;gap:8px;background:var(--branco);color:var(--azul);font-weight:700;font-size:14.5px;
+    padding:11px 20px;border-radius:999px;transition:transform 160ms var(--ease-out),box-shadow .2s ease}
+  .btn:active{transform:scale(.97)}
+  @media (hover:hover) and (pointer:fine){.btn:hover{box-shadow:0 6px 18px rgba(0,40,70,.22)}}
+  .btn.ghost{background:transparent;color:var(--branco);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7)}
+  @media (hover:hover) and (pointer:fine){.btn.ghost:hover{background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1.5px #fff}}
+
+  /* ---------- 1. hero ---------- */
+  .hero{position:relative;height:100svh;min-height:620px;overflow:hidden;background:var(--azul);z-index:1}
+  .glow{position:absolute;left:50%;top:50%;width:calc(var(--book)*2.6);aspect-ratio:1;translate:-50% -50%;
+    background:radial-gradient(closest-side,rgba(255,255,255,.26),rgba(255,255,255,0));pointer-events:none}
+  .marquee{position:absolute;left:0;right:0;top:50%;translate:0 -50%;white-space:nowrap;pointer-events:none;
+    font-weight:500;font-size:clamp(46px,6.6vw,116px);letter-spacing:-.045em;line-height:1;color:var(--branco)}
+  .track{display:inline-flex;align-items:center;animation:slide 48s linear infinite}
+  .track span{display:inline-flex;align-items:center}
+  .track span::after{content:"";width:.16em;height:.16em;border-radius:50%;background:var(--c);margin:0 .42em;translate:0 .06em;box-shadow:0 0 0 .03em rgba(255,255,255,.6)}
+  @keyframes slide{to{transform:translateX(-50%)}}
+  .foot{position:absolute;left:0;right:0;bottom:clamp(28px,7vh,64px);display:flex;flex-direction:column;align-items:center;gap:14px;z-index:3}
+  .foot p{font-size:14.5px;opacity:.86}
+  .shadow{position:absolute;left:50%;top:calc(50% + var(--book)*.68);width:calc(var(--book)*1.05);height:calc(var(--book)*.12);translate:-50% 0;
+    background:radial-gradient(closest-side,rgba(0,40,70,.38),rgba(0,40,70,0));filter:blur(4px);z-index:1}
+
+  /* ---------- o livro (um só, que viaja do header até a seção amarela) ---------- */
+  .mover{position:absolute;width:var(--book);aspect-ratio:1;z-index:30;transform-style:preserve-3d;pointer-events:none}
+  .turn,.tilt,.book{position:absolute;inset:0;transform-style:preserve-3d}
+  .book{will-change:transform}
+  .mover .hit{position:absolute;inset:0;pointer-events:auto}
+  .page{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:0% 50%}
+  .face{position:absolute;inset:0;border-radius:3px 10px 10px 3px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;color:#2A211E}
+  .face.back{transform:rotateY(180deg);border-radius:10px 3px 3px 10px}
+  .face img{width:100%;height:100%;object-fit:cover}
+  .cover .front{box-shadow:inset 6px 0 10px -6px rgba(0,0,0,.35)}
+  .cover .front::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,0) 0 2%,rgba(255,255,255,.35) 3.2%,rgba(255,255,255,0) 6%)}
+  .leaf .front{background:var(--c)}
+  .leaf .front img{position:absolute;inset:auto 0 0 0;margin:auto;width:auto;height:70%;object-fit:contain;bottom:19%}
+  .leaf .front.full img{height:100%;width:100%;object-fit:cover}
+  .leaf .tag,.verso .tag{position:absolute;left:7%;top:7%;font-size:calc(var(--book)*.034);font-weight:500;opacity:.75;color:var(--t,#2A211E)}
+  .leaf .word{position:absolute;left:7%;bottom:7%;font-size:calc(var(--book)*.085);font-weight:700;letter-spacing:-.03em;line-height:1;color:var(--t,#2A211E)}
+  .verso{background:var(--v)}
+  .verso .big{position:absolute;left:7%;right:7%;bottom:8%;font-family:var(--titulo);font-size:calc(var(--book)*.095);font-weight:700;line-height:1;color:var(--t);overflow-wrap:anywhere}
+  .face.back::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(0,0,0,.10),rgba(0,0,0,0) 12%);pointer-events:none}
+
+  /* ---------- 2. o livro, fundo amarelo ---------- */
+  .livro{position:relative;height:100svh;min-height:640px;background:var(--amarelo);z-index:2}
+  .livro .desenho{position:absolute;left:clamp(8px,3vw,48px);bottom:0;height:min(90%,760px);width:auto;z-index:1}
+  .livro .frase{position:absolute;left:clamp(220px,29vw,560px);right:clamp(20px,5vw,72px);top:clamp(96px,15vh,150px);z-index:2;color:var(--vermelho)}
+  .livro .frase h2{font-size:clamp(24px,2.45vw,40px)}
+  .livro .frase cite{display:block;margin-top:10px;font-style:normal;font-weight:700;font-size:15px;letter-spacing:.02em}
+  .cartao{position:absolute;right:clamp(20px,5vw,72px);top:clamp(260px,35vh,340px);bottom:clamp(28px,6vh,56px);width:min(62vw,900px);
+    background:var(--azul);border-radius:28px;z-index:2;box-shadow:0 24px 60px -24px rgba(90,60,0,.45);overflow:hidden}
+  .cartao .estado{position:absolute;inset:0;padding:clamp(26px,3.4vw,48px) clamp(26px,3.4vw,48px) clamp(26px,3.4vw,48px) calc(var(--slot) * .62 + clamp(26px,3vw,44px));
+    display:flex;flex-direction:column;justify-content:safe center;gap:16px}
+  .cartao h3{font-size:clamp(28px,2.9vw,46px)}
+  .cartao blockquote{font-size:clamp(16px,1.3vw,20px);font-weight:500;line-height:1.45;max-width:40ch;padding-left:16px;border-left:3px solid var(--amarelo)}
+  .cartao .assina{font-weight:700;font-size:14.5px;margin-top:-4px}
+  .cartao .autor{font-weight:700;font-size:17px;opacity:.95;margin-top:-6px}
+  .ficha{display:grid;grid-template-columns:1fr 1fr;gap:14px 28px;margin-top:6px;font-size:14.5px}
+  .ficha dt{opacity:.72;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase}
+  .ficha dd{font-weight:500}
+  .cartao .acoes{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+  .cartao .estado p{font-size:clamp(15px,1.12vw,17px);max-width:46ch}
+  .cartao .kicker{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.75;font-weight:700}
+  .estado.e2{opacity:0;visibility:hidden}
+  .slot{position:absolute;left:calc(100% - clamp(20px,5vw,72px) - min(62vw,900px) - var(--slot)*.38);top:calc(clamp(260px,35vh,340px) + (max(100svh,640px) - clamp(260px,35vh,340px) - clamp(28px,6vh,56px)) / 2 - var(--slot)/2);
+    width:var(--slot);aspect-ratio:1;pointer-events:none}
+  .livro{--slot:min(48vh, 30vw, 470px)}
+
+  /* ---------- 3. quem é a autora ---------- */
+  .autora{position:absolute;inset:0;background:var(--azul);overflow:hidden;z-index:40}
+  html.js .autora{visibility:hidden}
+  html:not(.js) .livro{height:auto}
+  html:not(.js) .autora{position:relative;inset:auto;height:max(100svh,640px);margin-top:max(100svh,640px)}
+  .painel{position:absolute;inset:0;background:var(--amarelo);clip-path:inset(0% 0% 0% 0% round 0px);z-index:1}
+  .painel .nuvem{position:absolute;width:clamp(120px,14vw,220px);opacity:.95}
+  .painel .n1{left:4%;top:12%}
+  .painel .n2{left:30%;bottom:14%;width:clamp(100px,11vw,170px)}
+  .foto{position:absolute;left:calc(5% + (43% - var(--foto))/2);top:calc(50% - var(--foto)/2);width:var(--foto);aspect-ratio:1;z-index:2;
+    background:#fff;padding:12px 12px 44px;border-radius:6px;box-shadow:0 22px 50px -18px rgba(0,30,60,.5);rotate:-3deg}
+  .foto img{width:100%;height:100%;object-fit:cover;border-radius:3px}
+  .foto figcaption{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-family:var(--titulo);font-size:15px;color:var(--vermelho)}
+  .autora{--foto:min(48vh, 30vw, 380px)}
+  .autora .texto{position:absolute;left:52%;right:clamp(24px,6vw,96px);top:50%;translate:0 -50%;z-index:2}
+  .autora .sol{width:clamp(150px,15vw,230px);margin-bottom:6px}
+  .autora h2{font-size:clamp(40px,4.6vw,74px);margin-bottom:22px}
+  .autora p{font-size:clamp(16px,1.2vw,18.5px);max-width:52ch}
+  .autora p strong{font-weight:700}
+  .autora .selos{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+  .autora .selos span{font-size:13px;font-weight:500;padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+
+  /* ---------- 4. a história + propósito, fundo rosa com o espiral ---------- */
+  .historia{position:relative;background:var(--rosa);overflow:hidden;z-index:3;padding:clamp(110px,16vh,170px) 0 0}
+  .espiral{position:absolute;left:0;top:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:visible}
+  html:not(.js) .espiral{display:none}
+  .espiral path{fill:none;stroke:var(--amarelo);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+  .enfeite{position:absolute;z-index:1;pointer-events:none}
+  .coracao{width:clamp(18px,1.6vw,26px);aspect-ratio:1}
+  .coracao svg{width:100%;height:100%;display:block}
+  .bloco{position:relative;z-index:2;width:min(440px,84vw)}
+  .pomba{position:absolute;z-index:1;width:clamp(90px,9vw,140px);top:50%;translate:0 -50%;pointer-events:none}
+  .linha .pomba{right:clamp(40px,14vw,240px)}
+  .linha.dir .pomba{right:auto;left:clamp(40px,14vw,240px);scale:-1 1}
+  .historia .abre{position:relative;z-index:2;text-align:center;margin:0 auto clamp(50px,8vh,90px);padding:0 24px}
+  .historia .abre h2{font-size:clamp(50px,7vw,112px)}
+  .historia .abre p{font-size:clamp(17px,1.5vw,23px);max-width:none;margin:18px auto 0;opacity:.95}
+  .linha{position:relative;display:flex;padding:0 clamp(24px,8vw,140px);margin-bottom:clamp(50px,8vh,90px)}
+  .linha.dir{justify-content:flex-end}
+  .linha.centro{justify-content:center}
+  .bloco h3{font-size:clamp(28px,2.75vw,42px);margin-bottom:14px}
+  .bloco p{font-size:clamp(15.5px,1.12vw,17.5px)}
+  .bloco blockquote{font-size:clamp(19px,1.6vw,24px);font-weight:500;line-height:1.4;letter-spacing:-.01em}
+  .bloco .assina{margin-top:12px;font-weight:700;font-size:15px}
+  .valores{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .valores span{font-size:14px;font-weight:700;padding:8px 15px;border-radius:999px;background:var(--branco);color:#E0399B}
+
+  .proposito{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);align-items:end;gap:clamp(24px,5vw,80px);
+    padding:0 clamp(24px,8vw,140px) 0 clamp(16px,4vw,60px);min-height:88svh}
+  .proposito .figura{align-self:end}
+  .proposito .figura img{width:min(100%,560px);margin:0 auto}
+  .proposito .txt{align-self:center;padding-bottom:6vh}
+  .proposito h2{font-size:clamp(40px,4.4vw,70px);margin-bottom:22px}
+  .proposito p{font-size:clamp(16px,1.25vw,19px);max-width:44ch}
+  .proposito blockquote{margin-top:28px;padding-left:18px;border-left:3px solid var(--amarelo);font-size:clamp(15px,1.1vw,17px);max-width:46ch}
+  .proposito blockquote cite{display:block;margin-top:8px;font-style:normal;font-weight:700}
+
+  /* ---------- 5. vivências ---------- */
+  .vivencias{position:relative;z-index:3;background:var(--azul);padding:clamp(100px,15vh,160px) clamp(24px,8vw,140px) clamp(90px,13vh,140px);overflow:hidden}
+  .vivencias > h2{font-size:clamp(44px,6vw,96px);margin-bottom:clamp(50px,9vh,90px)}
+  .viv{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,5vw,80px);align-items:center}
+  .viv + .viv{margin-top:clamp(80px,13vh,140px)}
+  .viv.inv{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
+  .viv.inv .viv-txt{order:2}
+  .viv-txt .kicker{display:block;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.75;font-weight:700;margin-bottom:12px}
+  .viv-txt h3{font-size:clamp(28px,2.8vw,44px);margin-bottom:16px}
+  .viv-txt p{font-size:clamp(15.5px,1.15vw,18px);max-width:46ch;}
+  .fotos{display:flex;justify-content:center;align-items:center;gap:0;padding:10px 0}
+  .fotos figure{flex:0 1 auto;width:clamp(130px,13vw,220px);background:#fff;padding:8px 8px 30px;border-radius:5px;box-shadow:0 18px 40px -16px rgba(0,30,60,.55);margin:0 -14px}
+  .fotos figure:nth-child(odd){rotate:-4deg;translate:0 10px}
+  .fotos figure:nth-child(even){rotate:3deg;translate:0 -12px}
+  .fotos img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:2px}
+
+  /* ---------- rodapé ---------- */
+  .rodape{position:relative;z-index:3;background:var(--vermelho);padding:clamp(40px,6vh,60px) calc(clamp(24px,8vw,140px) + clamp(150px,17vw,250px)) clamp(36px,5vh,52px) clamp(24px,8vw,140px);
+    display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(22px,3.5vh,34px)}
+  .rod-txt{display:grid;gap:clamp(10px,1.6vh,16px)}
+  .rodape h2{font-size:clamp(44px,5vw,80px)}
+  .rod-txt p{font-size:clamp(15px,1.15vw,17.5px);opacity:.9;max-width:44ch;text-wrap:pretty}
+  .rod-links{display:flex;gap:clamp(14px,1.4vw,20px)}
+  .rod-links a{display:grid;place-items:center;width:clamp(48px,4vw,58px);aspect-ratio:1;border-radius:50%;background:#fff;color:var(--vermelho);transition:transform 200ms var(--ease-out)}
+  .rod-links svg{width:46%;height:46%}
+  .rod-links a:active{transform:scale(.94)}
+  .rod-links a:focus-visible{outline:2px solid #fff;outline-offset:4px}
+  @media (hover:hover) and (pointer:fine){ .rod-links a:hover{transform:translateY(-3px)} }
+  .rodape .menina{position:absolute;right:clamp(24px,6vw,110px);bottom:0;height:calc(100% - 18px);width:auto;max-width:none}
+
+  html.js .intro .foot,html.js .intro .nav,html.js .intro .marquee{opacity:0}
+  @media (max-width:1000px){ .links{display:none} .brand{grid-column:2} .nav-right{grid-column:3} }
+  @media (max-height:760px) and (min-width:821px){ .cartao blockquote{font-size:15px} .cartao .estado{gap:12px} .cartao .ficha{display:none} }
+  @media (max-width:1180px) and (min-width:821px){ .nav-right .ghost{display:none} }
+
+  /* sem JavaScript (ex.: arquivo aberto numa prévia que não roda script): tudo montado e parado */
+  html:not(.js) .mover{left:calc(50% - var(--book)/2);top:calc(max(100svh,620px) / -2 - var(--book)/2);transform:perspective(1100px)}
+  html:not(.js) .book{transform:rotateX(6deg) rotateY(-8deg)}
+  html:not(.js) .page{transform:translate3d(calc(var(--k)*var(--book)*.014),calc(var(--k)*var(--book)*.004),calc(var(--k)*-2px)) rotateZ(calc(var(--k)*1.5deg))}
+  html:not(.js) .painel{clip-path:inset(8% 52% 8% 4% round 28px)}
+  @media (max-width:820px){ html:not(.js) .painel{clip-path:inset(7% 7% 52% 7% round 24px)} html:not(.js) .mover{top:calc(max(100svh,620px) / -2 - var(--book)/2)} }
+
+  /* ---------- carrinho ---------- */
+  .carrinho{position:fixed;inset:0;z-index:100;color:#2A211E}
+  .carrinho[hidden]{display:none}
+  .car-fundo{position:absolute;inset:0;background:rgba(0,35,55,.38);opacity:0;transition:opacity 240ms ease}
+  .car-caixa{position:absolute;right:24px;bottom:24px;width:min(430px,calc(100vw - 48px));max-height:calc(100svh - 48px);display:flex;flex-direction:column;
+    background:#fff;border-radius:22px;box-shadow:0 30px 80px -20px rgba(0,30,60,.5);overflow:hidden;transform-origin:100% 100%;
+    opacity:0;transform:translateY(14px) scale(.97);transition:opacity 240ms var(--ease-out),transform 240ms var(--ease-out)}
+  .carrinho.aberto .car-fundo{opacity:1}
+  .carrinho.aberto .car-caixa{opacity:1;transform:none}
+  .car-topo{display:flex;align-items:center;justify-content:space-between;padding:20px 22px 0}
+  .car-topo h2{font-size:24px;color:var(--azul)}
+  .car-x{width:36px;height:36px;border-radius:50%;border:0;background:#F1F4F6;color:#2A211E;font-size:20px;cursor:pointer;display:grid;place-items:center;transition:transform 160ms var(--ease-out)}
+  .car-x:active{transform:scale(.94)}
+  .car-passos{display:flex;gap:6px;padding:14px 22px 0;font-size:12px;font-weight:700;color:#8A9AA3}
+  .car-passos span{flex:1;padding-top:8px;border-top:3px solid #E6ECEF}
+  .car-passos span.on{color:var(--azul);border-color:var(--azul)}
+  .car-corpo{padding:18px 22px;overflow:auto}
+  .car-passo[hidden]{display:none}
+  .produto{display:grid;grid-template-columns:84px 1fr;gap:14px;align-items:center}
+  .produto img{width:84px;aspect-ratio:1;object-fit:cover;border-radius:6px;box-shadow:0 8px 18px -8px rgba(0,0,0,.35)}
+  .produto strong{display:block;font-family:var(--titulo);font-size:19px;color:var(--azul);line-height:1.1}
+  .produto small{display:block;color:#6B7780;font-size:13px;margin-top:3px}
+  .qtd{display:inline-flex;align-items:center;gap:2px;margin-top:10px;border:1.5px solid #E1E7EA;border-radius:999px}
+  .qtd button{width:32px;height:32px;border:0;background:none;font-size:18px;cursor:pointer;color:var(--azul)}
+  .qtd output{min-width:22px;text-align:center;font-weight:700}
+  .exemplo{display:inline-block;margin-left:6px;padding:2px 7px;border-radius:999px;background:#FFF4CC;color:#8A6A00;font-size:11px;font-weight:700;vertical-align:middle}
+  .campo{display:grid;gap:5px;margin-bottom:12px}
+  .campo label{font-size:12.5px;font-weight:700;color:#4A565E}
+  .campo input{font:inherit;font-size:15px;padding:11px 13px;border:1.5px solid #DCE3E7;border-radius:11px;color:#2A211E;background:#fff;transition:border-color .15s ease}
+  .campo input:focus{outline:none;border-color:var(--azul);box-shadow:0 0 0 3px rgba(3,147,194,.15)}
+  .campo input[aria-invalid=true]{border-color:#D9363E}
+  .dupla{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .dupla.l{grid-template-columns:1.6fr 1fr}
+  .fretes{display:grid;gap:10px}
+  .frete{display:flex;align-items:center;gap:12px;padding:13px 14px;border:1.5px solid #DCE3E7;border-radius:13px;cursor:pointer}
+  .frete:has(input:checked){border-color:var(--azul);background:#F0F9FC}
+  .frete input{accent-color:var(--azul);width:18px;height:18px}
+  .frete b{display:block;font-size:15px}
+  .frete small{color:#6B7780;font-size:13px}
+  .frete .v{margin-left:auto;font-weight:700}
+  .resumo{margin-top:16px;display:grid;gap:7px;font-size:14.5px}
+  .resumo div{display:flex;justify-content:space-between}
+  .resumo .tot{padding-top:10px;border-top:1px solid #E6ECEF;font-weight:700;font-size:17px;color:var(--azul)}
+  .nota{font-size:12.5px;color:#6B7780;line-height:1.5;margin-top:12px}
+  .car-pe{padding:14px 22px 20px;border-top:1px solid #EEF2F4;display:flex;gap:10px;align-items:center}
+  .car-pe .btn{background:var(--azul);color:#fff;flex:1;justify-content:center;border:0;cursor:pointer;font:inherit;font-weight:700;font-size:15px;padding:14px 20px}
+  .car-pe .voltar{background:#F1F4F6;color:#2A211E;flex:0 0 auto}
+  .car-pe [hidden]{display:none}
+  .car-erro{color:#C42A33;font-size:13px;margin:-4px 0 10px;min-height:0}
+
+  /* ---------- celular ---------- */
+  @media (max-width:820px){
+    :root{--book:min(74vw,42vh)}
+    .nav{grid-template-columns:1fr auto;padding:14px 18px}
+    .links{display:none}
+    .brand{text-align:left;font-size:22px;grid-column:1}
+    .nav-right{grid-column:2}
+    .btn{padding:10px 16px;font-size:13.5px}
+    .nav{padding:20px 18px 14px}
+    .nav-right .ghost{display:none}
+    .marquee{font-size:clamp(36px,10.5vw,64px)}
+
+    .livro{--slot:min(44vw,30vh);height:auto;min-height:100svh;padding:96px 20px 28px;display:flex;flex-direction:column;gap:18px}
+    .livro .desenho{height:46%;left:-4vw;opacity:.9}
+    .livro .frase{position:relative;inset:auto}
+    .livro .frase h2{font-size:26px}
+    .livro .frase br.q{display:none}
+    .slot{position:relative;left:auto;top:auto;margin:0 auto}
+    .cartao{position:relative;inset:auto;width:100%;display:grid}
+    .cartao .estado{position:relative;inset:auto;grid-area:1/1;padding:24px;justify-content:flex-start}
+    .ficha{grid-template-columns:1fr 1fr}
+
+    .autora{--foto:min(58vw,34vh)}
+    .foto{left:calc(50% - var(--foto)/2);top:11vh}
+    .autora .texto{left:22px;right:22px;top:auto;bottom:5vh;translate:none}
+    .autora .sol{display:none}
+    .autora h2{font-size:36px;margin-bottom:12px}
+    .autora p{font-size:15px}
+    .autora .selos{display:none}
+
+    .linha{padding:0 22px}
+    .enfeite img{display:none}
+    .espiral{display:none}
+    .historia .abre br.q{display:none}
+    .linha.dir,.linha.centro{justify-content:flex-start}
+    .proposito{grid-template-columns:1fr;padding:0 22px;min-height:auto}
+    .proposito .figura{order:2}
+    .proposito .figura img{width:78%}
+    .rodape{padding:44px 22px 0}
+    .rodape .menina{position:relative;right:auto;height:auto;width:min(200px,52vw);justify-self:center;margin-top:6px}
+    .vivencias{padding:90px 22px 80px}
+    .viv,.viv.inv{grid-template-columns:1fr}
+    .viv.inv .viv-txt{order:0}
+    .fotos{justify-content:flex-start;overflow-x:auto;padding:16px 20px 24px;margin:0 -22px}
+    .fotos figure{flex:0 0 auto;width:150px;margin:0 -8px}
+    .pomba{display:none}
+    .car-caixa{left:0;right:0;bottom:0;width:100%;max-height:92svh;border-radius:22px 22px 0 0;transform:translateY(24px)}
+  }
+  @media (prefers-reduced-motion:reduce){ .track{animation:none} }
+</style>
+</head>
+<body class="intro">
+
+<header class="nav" id="nav">
+  <nav class="links" aria-label="Seções">
+    <a href="#livro">O livro</a>
+    <a href="#autora">A autora</a>
+    <a href="#proposito">Propósito</a>
+    <a href="#historia">História</a>
+    <a href="#vivencias">Vivências</a>
+  </nav>
+  <a class="brand" href="#topo">Aline Alves</a>
+  <div class="nav-right"><a class="btn ghost" href="#contato">Contato</a><a class="btn" href="#contato" data-carrinho><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6.2"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17.5" cy="20" r="1.3"/></svg>Quero o livro</a></div>
+</header>
+
+<main>
+  <!-- 1. header -->
+  <section class="hero" id="topo" aria-label="O meu pai me disse, livro de Aline Alves">
+    <div class="glow"></div>
+    <div class="marquee" aria-hidden="true"><div class="track" id="track"><span style="--c:#C9B6FF">Autoestima</span><span style="--c:#FF8A80">Amor</span><span style="--c:#F6D559">Gratidão</span><span style="--c:#D0FFB6">Gentileza</span><span style="--c:#FFB36B">Verdade</span><span style="--c:#F6D559">Honestidade</span><span style="--c:#99DDE1">Respeito ao próximo</span><span style="--c:#FF8A80">Autocontrole</span><span style="--c:#F6D559">Alegria</span><span style="--c:#5CE1E6">Empatia</span><span style="--c:#C9B6FF">Autoestima</span><span style="--c:#FF8A80">Amor</span><span style="--c:#F6D559">Gratidão</span><span style="--c:#D0FFB6">Gentileza</span><span style="--c:#FFB36B">Verdade</span><span style="--c:#F6D559">Honestidade</span><span style="--c:#99DDE1">Respeito ao próximo</span><span style="--c:#FF8A80">Autocontrole</span><span style="--c:#F6D559">Alegria</span><span style="--c:#5CE1E6">Empatia</span></div></div>
+    <div class="shadow" id="shadow"></div>
+    <div class="foot" id="foot">
+      <a class="btn cta" href="#livro">Conhecer o livro</a>
+      <p>Literatura infantil sobre o que um pai ensina.</p>
+    </div>
+  </section>
+
+  <!-- 2. o livro -->
+  <section class="livro" id="livro">
+    <img class="desenho" src="img/paifilha.webp" alt="Ilustração do livro: a menina nos ombros do pai, de braços abertos">
+    <div class="frase">
+      <h2>“A infância é o chão que a gente pisa<br class="q"> a vida inteira.”</h2>
+      <cite>Lya Luft</cite>
+    </div>
+
+    <div class="slot" id="slot"></div>
+
+    <article class="cartao">
+      <div class="estado e1">
+        <span class="kicker">Inspiração da obra</span>
+        <h3>O meu pai me disse</h3>
+        <p class="autor">Aline Alves</p>
+        <blockquote class="curto">“Esta obra é também uma forma de honrar meu pai, Mauro, que em 2026 completa 81 anos, e cuja voz, ensinamentos e princípios acompanharam minha infância.”</blockquote>
+        <div class="acoes"><a class="btn" href="#contato" data-carrinho><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6.2"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17.5" cy="20" r="1.3"/></svg>Quero o livro</a></div>
+      </div>
+      <div class="estado e2">
+        <span class="kicker">A ilustração</span>
+        <h3>Traços sensíveis, muitas cores</h3>
+        <p class="just">A ilustração é encantadora, repleta de afeto, com traços sensíveis, muitas cores e ludicidade. As imagens dialogam com as palavras e dão vida à narrativa, criando um universo visual que acolhe e desperta a imaginação.</p>
+        <dl class="ficha">
+          <div><dt>Ilustrações</dt><dd>Quel Fernandes</dd></div>
+          <div><dt>Editora</dt><dd>Nova Literarte</dd></div>
+          <div><dt>Valores</dt><dd>Autoestima, amor, gratidão, empatia</dd></div>
+          <div><dt>Extra</dt><dd>Com atividade para colorir</dd></div>
+        </dl>
+      </div>
+    </article>
+
+    <!-- 3. quem é a autora: entra no mesmo palco, logo depois que o livro sai -->
+    <div class="autora" id="autora">
+    <div class="painel" id="painel">
+      <img class="nuvem n1" src="img/nuvem.webp" alt="">
+      <img class="nuvem n2" src="img/nuvem.webp" alt="">
+    </div>
+    <figure class="foto" id="foto">
+      <img src="img/autora.jpg" alt="Aline Alves sorrindo, ao ar livre">
+      <figcaption>Aline Alves</figcaption>
+    </figure>
+    <div class="texto" id="autoraTexto">
+      <img class="sol" src="img/sol.webp" alt="">
+      <h2>Quem é a autora</h2>
+      <p class="just"><strong>Aline Alves</strong> ama a convivência com as crianças e as trocas de olhares e abraços apertados. A literatura infantil é sua paixão e está sempre presente em seu dia a dia. Escreve desde a infância e ama expressar suas emoções e vivências por meio da escrita.</p>
+      <p class="just" style="margin-top:12px">Reside no Rio de Janeiro e acredita que a educação é uma ferramenta poderosa de transformação, alinhada à literatura afetiva e acolhedora.</p>
+      <div class="selos"><span>Pedagoga</span><span>Orientadora educacional</span><span>Psicopedagoga</span><span>Educação especial inclusiva</span></div>
+    </div>
+    </div>
+
+    <!-- o livro: começa no header e pousa no slot desta seção -->
+    <div class="mover" id="mover" aria-hidden="true">
+      <div class="turn" id="turn"><div class="tilt" id="tilt">
+        <div class="book" id="book">
+          <div class="page backcover" data-open="0" data-k="6" style="--k:6;">
+            <div class="face front"><img src="img/contracapa.jpg" alt=""></div>
+            <div class="face back"><img src="img/contracapa.jpg" alt=""></div>
+          </div>
+          <div class="page leaf" data-open="-24" data-k="5" style="--k:5;--c:#6ADDE3">
+            <div class="face front"><span class="tag">o meu pai me disse</span><img src="img/coracoes.webp" alt=""><span class="word">Alegria</span></div>
+            <div class="face back verso" style="--v:#E6F7F8;--t:#1D7F8C"><span class="tag">o meu pai me disse</span><span class="big">Empatia</span></div>
+          </div>
+          <div class="page leaf" data-open="-50" data-k="4" style="--k:4;--c:#CFF2B6">
+            <div class="face front"><span class="tag">o meu pai me disse</span><img src="img/banco.webp" alt="" style="height:60%"><span class="word">Gratidão</span></div>
+            <div class="face back verso" style="--v:#FCE9D6;--t:#C9581C"><span class="tag">o meu pai me disse</span><span class="big">Verdade</span></div>
+          </div>
+          <div class="page leaf" data-open="-78" data-k="3" style="--k:3;--c:#F6A9CF">
+            <div class="face front"><span class="tag">o meu pai me disse</span><img src="img/caminhando-recorte.webp" alt="" style="height:72%;left:auto;right:9%"><span class="word">Respeito</span></div>
+            <div class="face back verso" style="--v:#E3EBDD;--t:#2F6B3A"><span class="tag">o meu pai me disse</span><span class="big">Gentileza</span></div>
+          </div>
+          <div class="page leaf" data-open="-106" data-k="2" style="--k:2;--c:#CDB2E3">
+            <div class="face front"><span class="tag">o meu pai me disse</span><img src="img/abraco.webp" alt="" style="height:72%;left:auto;right:5%"><span class="word">Amor</span></div>
+            <div class="face back verso" style="--v:#FDF1CF;--t:#B27A00"><span class="tag">o meu pai me disse</span><span class="big">Honestidade</span></div>
+          </div>
+          <div class="page leaf" data-open="-134" data-k="1" style="--k:1;--c:#F6D46A">
+            <div class="face front"><span class="tag">o meu pai me disse</span><img src="img/ombros.webp" alt="" style="height:72%;left:auto;right:9%"><span class="word">Autoestima</span></div>
+            <div class="face back verso" style="--v:#F7DEDF;--t:#A8323E"><span class="tag">o meu pai me disse</span><span class="big">Autocontrole</span></div>
+          </div>
+          <div class="page cover" data-open="-164" data-k="0" style="--k:0;">
+            <div class="face front"><img src="img/capa.jpg" alt=""></div>
+            <div class="face back"><img src="img/arcoiris.webp" alt=""></div>
+          </div>
+        </div>
+      </div></div>
+      <div class="hit" id="hit"></div>
+    </div>
+  </section>
+
+
+  <!-- 4. a história + propósito -->
+  <section class="historia" id="historia">
+    <svg class="espiral" id="espiralSvg" aria-hidden="true">
+      <defs><mask id="semTexto" maskUnits="userSpaceOnUse"><rect id="mascFundo" fill="#fff"/><g id="mascTextos" fill="#000"></g></mask></defs>
+      <path id="espiral" d="" mask="url(#semTexto)"/>
+    </svg>
+
+    <div class="abre reveal">
+      <h2>A história</h2>
+      <p>Uma obra literária que carrega valores essenciais para a<br class="q"> formação da identidade desde a infância.</p>
+    </div>
+
+    <div class="linha">
+      <div class="bloco reveal">
+        <h3>Pai e filha, conversando</h3>
+        <p class="just">A narrativa é apresentada por meio do diálogo entre pai e filha, evidenciando a importância da orientação familiar permeada de amor e acolhimento. É delicada, sensível e repleta de intencionalidade.</p>
+      </div>
+    </div>
+
+    <div class="linha dir">
+      <div class="bloco reveal">
+        <h3>O que ela ensina</h3>
+        <p class="just">A autoestima, o falar a verdade, o ajudar o outro, o olhar com amor e o cultivar de atitudes de respeito e empatia.</p>
+        <div class="valores">
+          <span>Autoestima</span><span>Amor</span><span>Gratidão</span><span>Gentileza</span><span>Verdade</span>
+          <span>Honestidade</span><span>Respeito ao próximo</span><span>Autocontrole</span><span>Alegria</span><span>Empatia</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="proposito" id="proposito">
+      <div class="figura reveal-figura"><img src="img/caminhando-recorte.webp" alt="Ilustração do livro: pai e filha caminhando de mãos dadas"></div>
+      <div class="txt reveal">
+        <h2>Propósito<br>do livro</h2>
+        <p class="just">O propósito desta obra é semear, por meio da literatura, de maneira lúdica e intencional, valores que possam florescer no coração das crianças, a fim de serem manifestos em suas ações.</p>
+        <blockquote class="curto">“Ensina a criança no caminho em que deve andar, e, ainda quando for velho, não se desviará dele.”<cite>Provérbios 22:6</cite></blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. vivências -->
+  <section class="vivencias" id="vivencias">
+    <h2 class="reveal">Vivências literárias</h2>
+    <div class="viv">
+      <div class="viv-txt reveal">
+        <span class="kicker">Momentos com as crianças</span>
+        <h3>O livro nas mãos de quem ele foi feito</h3>
+        <p class="just">Os relatos das crianças sobre a obra geram encantamento e uma sensação maravilhosa acerca do cumprimento do propósito.</p>
+      </div>
+      <div class="fotos">
+        <figure><img src="img/viv-1.jpg" alt="Menina lendo o livro sentada numa pedra" loading="lazy"></figure>
+        <figure><img src="img/viv-2.jpg" alt="Aline Alves abraçada a uma menina, as duas segurando o livro" loading="lazy"></figure>
+        <figure><img src="img/viv-3.jpg" alt="Menina sorrindo e mostrando o livro" loading="lazy"></figure>
+        <figure><img src="img/viv-4.jpg" alt="Menina lendo o livro à beira da piscina" loading="lazy"></figure>
+      </div>
+    </div>
+    <div class="viv inv">
+      <div class="viv-txt reveal">
+        <span class="kicker">Flip · Paraty, 2026</span>
+        <h3>Um sonho entre livros, encontros e afetos</h3>
+        <p class="just">Participar da Flip, em Paraty, uma das maiores celebrações internacionais da literatura, foi um privilégio que marcou minha trajetória como escritora. Apresentar O meu pai me disse pela Casa da Leitura e do Conhecimento, em parceria com a Secretaria de Cultura e Economia Criativa do Governo do Estado do Rio de Janeiro, foi uma vivência que o coração guarda para sempre.</p>
+      </div>
+      <div class="fotos">
+        <figure><img src="img/flip-1.jpg" alt="Aline Alves com o livro na porta da Casa da Leitura, na Flip" loading="lazy"></figure>
+        <figure><img src="img/flip-2.jpg" alt="Aline Alves sentada com o livro em frente ao banner da Casa da Leitura" loading="lazy"></figure>
+        <figure><img src="img/flip-3.jpg" alt="Aline Alves segurando o certificado da Flip" loading="lazy"></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- rodapé -->
+  <footer class="rodape" id="contato">
+    <div class="rod-txt">
+      <h2>Contato</h2>
+      <p>Para conversar sobre o livro, levar a Aline à sua escola ou contar a sua vivência, escolha uma das opções abaixo.</p>
+    </div>
+    <nav class="rod-links" aria-label="Contato">
+      <a href="mailto:alinealves.escritora@gmail.com" aria-label="E-mail: alinealves.escritora@gmail.com" title="alinealves.escritora@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a>
+      <a href="https://instagram.com/alinealves_escritora" target="_blank" rel="noopener" aria-label="Instagram: @alinealves_escritora" title="@alinealves_escritora"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".6" fill="currentColor"/></svg></a>
+      <a href="https://wa.me/5521969068416" target="_blank" rel="noopener" aria-label="WhatsApp: (21) 96906-8416" title="(21) 96906-8416"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.6 20.4 4.9 16.5A8.6 8.6 0 1 1 7.6 19.2Z"/><path d="M9 8.2c.3-.5.8-.6 1.1-.3l.9 1.6c.2.3 0 .7-.2.9l-.5.5c.5 1.2 1.5 2.2 2.7 2.7l.5-.5c.2-.2.6-.4.9-.2l1.6.9c.3.3.2.8-.3 1.1-.8.6-1.8.8-2.7.4-2.2-.9-3.9-2.6-4.8-4.8-.4-.9-.2-1.9.4-2.7Z" stroke-width="1.4"/></svg></a>
+    </nav>
+    <img class="menina" src="img/menina.webp" alt="Ilustração do livro: a menina com as mãos no peito, cercada de corações">
+  </footer>
+</main>
+
+<!-- carrinho: abre por cima da página em qualquer botão "Quero o livro" -->
+<div class="carrinho" id="carrinho" hidden>
+  <div class="car-fundo" data-fecha></div>
+  <div class="car-caixa" role="dialog" aria-modal="true" aria-labelledby="carTitulo">
+    <div class="car-topo"><h2 id="carTitulo">Seu pedido</h2><button class="car-x" type="button" data-fecha aria-label="Fechar">×</button></div>
+    <div class="car-passos" aria-hidden="true"><span class="on">1. Livro</span><span>2. Entrega</span><span>3. Frete</span><span>4. Pagamento</span></div>
+    <form class="car-corpo" id="carForm" novalidate>
+      <div class="car-passo" data-passo="1">
+        <div class="produto">
+          <img src="img/capa.jpg" alt="">
+          <div>
+            <strong>O meu pai me disse</strong>
+            <small>Aline Alves · ilustrações de Quel Fernandes</small>
+            <small><span id="carPreco"></span><span class="exemplo" id="carExemplo">valor de exemplo</span></small>
+            <div class="qtd"><button type="button" data-qtd="-1" aria-label="Menos um">−</button><output id="carQtd">1</output><button type="button" data-qtd="1" aria-label="Mais um">+</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="car-passo" data-passo="2" hidden>
+        <div class="campo"><label for="cNome">Nome completo</label><input id="cNome" name="nome" autocomplete="name" required></div>
+        <div class="dupla">
+          <div class="campo"><label for="cCpf">CPF</label><input id="cCpf" name="cpf" inputmode="numeric" maxlength="14" placeholder="000.000.000-00" required></div>
+          <div class="campo"><label for="cTel">WhatsApp</label><input id="cTel" name="telefone" inputmode="tel" autocomplete="tel" placeholder="(21) 90000-0000" required></div>
+        </div>
+        <div class="campo"><label for="cEmail">E-mail</label><input id="cEmail" name="email" type="email" autocomplete="email" required></div>
+        <div class="dupla l">
+          <div class="campo"><label for="cCep">CEP</label><input id="cCep" name="cep" inputmode="numeric" maxlength="9" autocomplete="postal-code" placeholder="00000-000" required></div>
+          <div class="campo"><label for="cNum">Número</label><input id="cNum" name="numero" required></div>
+        </div>
+        <div class="campo"><label for="cRua">Endereço</label><input id="cRua" name="rua" autocomplete="address-line1" required></div>
+        <div class="dupla">
+          <div class="campo"><label for="cComp">Complemento</label><input id="cComp" name="complemento" autocomplete="address-line2"></div>
+          <div class="campo"><label for="cBairro">Bairro</label><input id="cBairro" name="bairro" required></div>
+        </div>
+        <div class="dupla l">
+          <div class="campo"><label for="cCidade">Cidade</label><input id="cCidade" name="cidade" autocomplete="address-level2" required></div>
+          <div class="campo"><label for="cUf">UF</label><input id="cUf" name="uf" maxlength="2" autocomplete="address-level1" required></div>
+        </div>
+      </div>
+      <div class="car-passo" data-passo="3" hidden>
+        <div class="fretes" id="carFretes"></div>
+        <p class="nota" id="carFreteNota"></p>
+        <div class="resumo" id="carResumo"></div>
+        <p class="nota">Ao continuar, você vai para a página de pagamento da InfinitePay. O pagamento acontece todo lá: o site não vê nenhum dado de cartão ou bancário.</p>
+      </div>
+      <p class="car-erro" id="carErro" role="alert"></p>
+    </form>
+    <div class="car-pe">
+      <button class="btn voltar" type="button" id="carVoltar" hidden>Voltar</button>
+      <button class="btn" type="button" id="carSegue">Continuar</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+
+  const hero = $('#topo'), livro = $('#livro'), slot = $('#slot'), mover = $('#mover');
+  const turn = $('#turn'), tilt = $('#tilt'), book = $('#book'), shadow = $('#shadow'), nav = $('#nav');
+  const pages = [...book.querySelectorAll('.page')];
+  const byK = k => pages.find(p => +p.dataset.k === k);
+  const bw = () => mover.offsetWidth;
+  const mobile = () => innerWidth <= 820;
+
+  /* o livro mora na seção amarela; no header ele é deslocado para o centro da tela */
+  function place() {
+    const s = slot.getBoundingClientRect(), l = livro.getBoundingClientRect();
+    mover.style.left = (s.left - l.left + s.width / 2 - bw() / 2) + 'px';
+    mover.style.top  = (s.top  - l.top  + s.height / 2 - bw() / 2) + 'px';
+  }
+  // posição no documento, que não muda com o scroll nem com a seção fixada
+  function toHero() {
+    const box = livro.parentElement.classList.contains('pin-spacer') ? livro.parentElement : livro;
+    const cx = mover.offsetLeft + bw() / 2, cy = box.offsetTop + mover.offsetTop + bw() / 2;
+    return { x: hero.offsetLeft + hero.offsetWidth / 2 - cx, y: hero.offsetTop + hero.offsetHeight / 2 - cy };
+  }
+  const slotScale = () => slot.offsetWidth / bw();
+
+  // navegação fica azul quando sai do header
+  const navCheck = () => nav.classList.toggle('solid', scrollY > hero.offsetHeight - 90);
+  addEventListener('scroll', navCheck, { passive: true });
+
+  /* ---------- sem a biblioteca de animação: tudo aparece montado e parado ---------- */
+  if (!window.gsap || !window.ScrollTrigger) {
+    document.body.classList.remove('intro');
+    addEventListener('load', () => {
+      place();
+      const d = toHero();
+      mover.style.transform = `translate(${d.x}px, ${d.y}px)`;
+      book.style.transform = 'rotateX(6deg) rotateY(-8deg)';
+      pages.forEach((p, i) => { const k = +p.dataset.k;
+        p.style.transform = `translate3d(${k*bw()*.014}px, ${k*bw()*.004}px, ${(i-pages.length)*2}px) rotateZ(${k*1.5}deg)`; });
+    });
+    return;
+  }
+
+  gsap.registerPlugin(ScrollTrigger);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  place();
+  pages.forEach((p, i) => gsap.set(p, { z: (i - pages.length) * 2, transformOrigin: '0% 50%' }));
+  gsap.set(mover, { transformPerspective: 1100 });
+
+  const rest = p => { const k = +p.dataset.k, w = bw();
+    return { rotationY: 0, x: k * w * .014, y: k * w * .004, rotationZ: k * 1.5 }; };
+  const open = p => ({ rotationY: +p.dataset.open, x: 0, y: 0, rotationZ: 0 });
+  const REST = { rotationY: -8, rotationX: 6, rotationZ: 0, x: 0, y: 0, scale: 1 };
+
+  const desenho = livro.querySelector('.desenho'), frase = livro.querySelector('.frase'), cartao = livro.querySelector('.cartao');
+
+  /* ---------- scroll 1: o livro desce do header e pousa na seção amarela ---------- */
+  const desce = gsap.timeline({
+    scrollTrigger: { trigger: livro, start: 'top bottom', end: 'top top', scrub: .6, invalidateOnRefresh: true,
+      onRefresh: place }
+  });
+  desce.fromTo(mover, { x: () => toHero().x, y: () => toHero().y, scale: 1 },
+                      { x: 0, y: 0, scale: () => slotScale(), ease: 'power1.inOut' }, 0)
+       .fromTo(turn, { rotationY: 0, rotationX: 0 }, { rotationY: -14, rotationX: 4, ease: 'power1.inOut' }, 0)
+       .to(shadow, { opacity: 0, ease: 'none', duration: .3 }, 0);
+
+  /* ---------- entrada do header ---------- */
+  const done = () => {
+    document.body.classList.remove('intro');
+    idle();
+    leitura();
+  };
+
+  if (reduce) {
+    gsap.set(book, REST);
+    pages.forEach(p => gsap.set(p, rest(p)));
+    done();
+  } else {
+    gsap.set(book, { x: '-62vw', y: '-48vh', rotationZ: -38, rotationX: 48, rotationY: 150, scale: 1.35, filter: 'blur(10px)', opacity: 0 });
+    gsap.set(shadow, { opacity: 0, scale: .4 });
+    gsap.set(['#foot', '#nav'], { y: 12 });
+    gsap.set('.marquee', { autoAlpha: 0, y: 24, scale: .96, filter: 'blur(10px)' });
+    const tl = gsap.timeline({ delay: .25, onComplete: done });
+    tl.to(book, { x: 0, y: 0, rotationZ: 0, rotationX: 12, rotationY: -22, scale: 1, opacity: 1, duration: 1.2, ease: 'expo.out' }, 0)
+      .to(book, { filter: 'blur(0px)', duration: .55, ease: 'power2.out', onComplete: () => gsap.set(book, { clearProps: 'filter' }) }, 0.05)
+      .to(shadow, { opacity: 1, scale: 1, duration: 1, ease: 'expo.out' }, 0.25)
+      .to('.marquee', { autoAlpha: 1, y: 0, scale: 1, filter: 'blur(0px)', duration: 1.1, ease: 'expo.out', onComplete: () => gsap.set('.marquee', { clearProps: 'filter' }) }, 0.2);
+    pages.forEach(p => tl.to(p, { ...open(p), duration: 1.15, ease: 'power3.inOut' }, 0.6 + (6 - +p.dataset.k) * 0.03));
+    tl.to(book, { x: () => bw() * (mobile() ? .22 : .5), y: () => bw() * .52, rotationY: 30, rotationX: -14, scale: () => mobile() ? .44 : .46, duration: 1.15, ease: 'power3.inOut' }, 0.6)
+      .to(book, { rotationY: -26, duration: 1.0, ease: 'sine.inOut' }, 1.75);
+    // fecha de dentro pra fora: a capa por último, senão as páginas ainda abertas passam por cima dela
+    pages.forEach(p => tl.to(p, { ...rest(p), duration: 1.1, ease: 'power3.inOut' }, 2.55 + (6 - +p.dataset.k) * 0.035));
+    tl.to(book, { ...REST, duration: 1.15, ease: 'power3.inOut' }, 2.55)
+      .to('#nav', { opacity: 1, y: 0, duration: .8, ease: 'expo.out' }, 3.1)
+      .to('#foot', { opacity: 1, y: 0, duration: .8, ease: 'expo.out' }, 3.25);
+  }
+
+  /* ---------- depois da entrada: flutua e segue o mouse, só enquanto está no header ---------- */
+  let inHero = 1;
+  function idle() {
+    let tx = 0, ty = 0, cx = 0, cy = 0, t0 = performance.now(), hovering = false;
+    const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (fine) {
+      addEventListener('pointermove', e => { tx = (e.clientX / innerWidth - .5) * 2; ty = (e.clientY / innerHeight - .5) * 2; });
+      const hit = $('#hit');
+      hit.addEventListener('pointerenter', () => { if (scrollY > 40) return; hovering = true;
+        pages.forEach(p => gsap.to(p, { ...rest(p), rotationY: (+p.dataset.open) * .2, duration: .7, ease: 'power3.out', overwrite: 'auto' })); });
+      hit.addEventListener('pointerleave', () => { if (!hovering) return; hovering = false;
+        pages.forEach(p => gsap.to(p, { ...rest(p), duration: .55, ease: 'power3.out', overwrite: 'auto' })); });
+    }
+    (function loop(now) {
+      inHero = Math.max(0, 1 - scrollY / (innerHeight * .5));
+      cx += (tx - cx) * 0.06; cy += (ty - cy) * 0.06;
+      const t = (now - t0) / 1000;
+      gsap.set(tilt, { rotationY: (cx * 10 + Math.sin(t * .6) * 3) * inHero, rotationX: (-cy * 7) * inHero, y: Math.sin(t * .9) * 6 * inHero });
+      gsap.set(shadow, { scale: 1 - Math.sin(t * .9) * .03 });
+      requestAnimationFrame(loop);
+    })(t0);
+  }
+
+  /* ---------- scroll 2: na seção amarela o livro abre e as páginas viram ---------- */
+  function leitura() {
+    // a pilha fecha enquanto o livro desce
+    const fecha = gsap.timeline({ scrollTrigger: { trigger: livro, start: 'top bottom', end: 'top 45%', scrub: .6 } });
+    pages.forEach(p => fecha.fromTo(p, rest(p), { x: 0, y: 0, rotationZ: 0, rotationY: 0, ease: 'none' }, 0));
+    fecha.fromTo(book, { ...REST }, { rotationY: 0, rotationX: 0, ease: 'none' }, 0);
+
+    const e1 = livro.querySelector('.e1'), e2 = livro.querySelector('.e2');
+    const vira = gsap.timeline({
+      defaults: { ease: 'power2.inOut' },
+      scrollTrigger: { trigger: livro, start: 'top top', end: () => '+=' + innerHeight * 3.6, pin: true, scrub: .6, anticipatePin: 1, invalidateOnRefresh: true, refreshPriority: 10 }
+    });
+    // 0 a 1: o livro fica parado, fechado, com a inspiração da obra ao lado
+    const A = 1;
+    vira.to({}, { duration: A }, 0)
+        .to(turn, { x: () => mobile() ? bw() * .5 : 0, rotationY: 0, rotationX: 6, duration: 1 }, A)
+        .to(byK(0), { rotationY: -180, z: -14, duration: 1.1 }, A + .15)
+        .to(e1, { autoAlpha: 0, y: -10, filter: 'blur(4px)', duration: .45 }, A + .55)
+        .fromTo(e2, { autoAlpha: 0, y: 12, filter: 'blur(4px)' }, { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: .5 }, A + .95)
+        .to(byK(1), { rotationY: -180, z: -12, duration: 1 }, A + 1.5)
+        .to(byK(2), { rotationY: -180, z: -10, duration: 1 }, A + 2.6)
+        .to(byK(3), { rotationY: -180, z: -8, duration: 1 }, A + 3.7)
+        // saída: tudo sai de cena antes da autora entrar, para o desenho não ficar cortado
+        .to(desenho, { autoAlpha: 0, y: 80, duration: .7, ease: 'power2.in' }, A + 4.9)
+        .to(frase, { autoAlpha: 0, y: -30, duration: .6, ease: 'power2.in' }, A + 4.9)
+        .to(cartao, { autoAlpha: 0, y: -30, duration: .6, ease: 'power2.in' }, A + 5)
+        .to(turn, { autoAlpha: 0, y: -40, duration: .6, ease: 'power2.in' }, A + 5)
+        // o painel amarelo da autora já está ali (mesma cor do fundo) e começa a encolher
+        .set('#autora', { visibility: 'visible' }, A + 5.6)
+        .fromTo('#painel .nuvem', { autoAlpha: 0, x: -30 }, { autoAlpha: 1, x: 30, duration: 1.4, ease: 'none' }, A + 5.6)
+        .fromTo('#painel', { clipPath: 'inset(0% 0% 0% 0% round 0px)' }, { clipPath: fim, duration: 1, ease: 'power3.inOut' }, A + 5.7)
+        .fromTo('#foto', { autoAlpha: 0, y: 40, rotate: 4, scale: .92 }, { autoAlpha: 1, y: 0, rotate: -3, scale: 1, duration: .7, ease: 'power3.out' }, A + 6.25)
+        .fromTo('#autoraTexto > *', { autoAlpha: 0, y: 28 }, { autoAlpha: 1, y: 0, stagger: .09, duration: .6, ease: 'power3.out' }, A + 6.4)
+        .to({}, { duration: .35 });
+    window.__vira = vira;
+    ScrollTrigger.sort();
+    ScrollTrigger.refresh();
+  }
+
+  /* ---------- scroll 3: quem é a autora ---------- */
+  const fim = () => mobile() ? 'inset(7% 7% 52% 7% round 24px)' : 'inset(8% 52% 8% 4% round 28px)';
+
+  /* ---------- scroll 4: o espiral se desenha enquanto desce ---------- */
+  const path = $('#espiral'), svg = $('#espiralSvg'), histEl = $('#historia');
+  let len = 1, ultimo = '';
+  // o desenho original, feito à mão, num quadro de 1000 x 2600
+  const ORIGINAL = 'M500 0 C500 120 520 200 600 250 C700 310 790 400 800 520 C810 690 560 760 420 840 C300 910 230 1020 300 1080 C370 1140 450 1080 410 1020 C370 960 250 1000 240 1120 C230 1260 420 1330 600 1400 C760 1460 820 1580 740 1630 C660 1680 590 1610 640 1560 C700 1500 800 1600 760 1740';
+  function desenhaEspiral() {
+    const W = histEl.offsetWidth, H = histEl.offsetHeight, chave = W + 'x' + H;
+    if (chave === ultimo) return; ultimo = chave;
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.style.height = H + 'px';
+    // mesmo desenho, esticado para o tamanho da seção (a linha não engrossa)
+    path.setAttribute('d', ORIGINAL.replace(/(-?[\d.]+) (-?[\d.]+)/g, (m, x, y) => `${(x / 1000 * W).toFixed(1)} ${(y / 2600 * H).toFixed(1)}`));
+    // onde tem texto, a linha some com uma folga: ela passa "por baixo" sem encostar nas letras
+    const h = histEl.getBoundingClientRect(), F = 16, rs = [], boxes = [];
+    histEl.querySelectorAll('h2,h3,p,blockquote,.valores span,.figura img').forEach(el => {
+      const rg = document.createRange(); rg.selectNodeContents(el);
+      const qs = (el.tagName === 'SPAN' || el.tagName === 'IMG') ? [el.getBoundingClientRect()] : [...rg.getClientRects()];
+      qs.forEach(q => { if (q.width <= 2) return; const t = el.tagName === 'H2' ? F * 1.8 : F * .7; rs.push(`<rect x="${(q.left - h.left - F).toFixed(1)}" y="${(q.top - h.top - t).toFixed(1)}" width="${(q.width + F * 2).toFixed(1)}" height="${(q.height + t + F * .7).toFixed(1)}" rx="${F}"/>`); boxes.push([q.left - h.left - F, q.top - h.top - t, q.right - h.left + F, q.bottom - h.top + F * .7]); });
+    });
+    const fundo = $('#mascFundo'); fundo.setAttribute('width', W); fundo.setAttribute('height', H);
+    $('#mascTextos').innerHTML = rs.join('');
+    len = path.getTotalLength();
+    let vis = len;
+    for (let k = Math.floor(len * .8); k <= len; k += 3) { const q = path.getPointAtLength(k);
+      if (boxes.some(b => q.x > b[0] && q.x < b[2] && q.y > b[1] && q.y < b[3])) { vis = Math.max(0, k - 4); break; } }
+    len = vis;
+    gsap.set(path, { strokeDasharray: `${len} ${len * 4 + 4000}` });
+  }
+  desenhaEspiral();
+  ScrollTrigger.addEventListener('refreshInit', desenhaEspiral);
+  addEventListener('load', () => { ultimo = ''; ScrollTrigger.refresh(); });
+  document.fonts && document.fonts.ready.then(() => { ultimo = ''; desenhaEspiral(); });
+  gsap.fromTo(path, { strokeDashoffset: () => len }, { strokeDashoffset: 0, ease: 'none',
+    scrollTrigger: { trigger: '#historia', start: 'top 70%', end: 'bottom bottom', scrub: .8, invalidateOnRefresh: true } });
+
+  gsap.utils.toArray('.historia .reveal').forEach(el => {
+    gsap.fromTo(el.children.length ? el.children : el, { autoAlpha: 0, y: 30 },
+      { autoAlpha: 1, y: 0, stagger: .08, duration: .8, ease: 'expo.out',
+        scrollTrigger: { trigger: el, start: 'top 82%', once: true } });
+  });
+  gsap.utils.toArray('.vivencias .reveal').forEach(el => {
+    gsap.fromTo(el.children.length ? el.children : el, { autoAlpha: 0, y: 30 },
+      { autoAlpha: 1, y: 0, stagger: .08, duration: .8, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 82%', once: true } });
+  });
+  gsap.utils.toArray('.fotos').forEach(f => {
+    gsap.fromTo(f.children, { autoAlpha: 0, y: 50, scale: .94 }, { autoAlpha: 1, y: 0, scale: 1, stagger: .09, duration: .9, ease: 'expo.out',
+      scrollTrigger: { trigger: f, start: 'top 80%', once: true } });
+  });
+
+  /* ---------- menu: cada link vai direto para a seção já montada ---------- */
+  const destino = id => {
+    const vira = window.__vira;
+    if (id === 'livro' && vira) return vira.scrollTrigger.start + 2;
+    if (id === 'autora' && vira) return vira.scrollTrigger.end - 2;
+    if (id === 'topo') return 0;
+    const el = document.getElementById(id);
+    return el ? el.getBoundingClientRect().top + scrollY - (id === 'contato' ? 0 : 0) : null;
+  };
+  // link aberto com #secao: o navegador pula antes dos trechos fixos existirem e cai no lugar errado (na foto da autora)
+  if (location.hash) addEventListener('load', () => requestAnimationFrame(() => {
+    ScrollTrigger.refresh(); const y = destino(location.hash.slice(1)); if (y != null) scrollTo({ top: y, behavior: 'instant' });
+  }));
+  document.querySelectorAll('a[href^="#"]:not([data-carrinho])').forEach(a => a.addEventListener('click', e => {
+    const y = destino(a.getAttribute('href').slice(1));
+    if (y == null) return;
+    e.preventDefault();
+    scrollTo({ top: y, behavior: 'instant' });
+  }));
+
+  gsap.fromTo('.reveal-figura img', { autoAlpha: 0, x: -60 }, { autoAlpha: 1, x: 0, duration: 1.1, ease: 'expo.out',
+    scrollTrigger: { trigger: '#proposito', start: 'top 70%', once: true } });
+
+  // enfeites que flutuam no fundo rosa: corações e pombas, cada um numa velocidade
+  const hist = $('#historia');
+  const cores = ['#F6D559', '#FFFFFF', '#0393C2'];
+  const enfeites = [
+    [4, 8, 'c'], [94, 14, 'c'], [3, 30, 'c'], [95, 38, 'c'], [5, 50, 'c'], [93, 62, 'c'], [95, 86, 'c']
+  ];
+  enfeites.forEach(([x, y, tipo], i) => {
+    const d = document.createElement('div');
+    d.className = 'enfeite ' + (tipo === 'c' ? 'coracao' : '');
+    d.style.left = x + '%'; d.style.top = y + '%';
+    if (tipo === 'c') d.innerHTML = `<svg viewBox="0 0 24 22"><path fill="${cores[i % cores.length]}" d="M12 21s-8.5-5.3-10.6-10.2C-.3 6.6 2.2 2 6.4 2c2.3 0 4 1.3 5.6 3.3C13.6 3.3 15.3 2 17.6 2c4.2 0 6.7 4.6 5 8.8C20.5 15.7 12 21 12 21z"/></svg>`;
+    else d.innerHTML = '<img src="img/pomba.webp" alt="" style="width:clamp(60px,7vw,110px)">';
+    hist.appendChild(d);
+    gsap.fromTo(d, { y: 80 * (1 + i % 3), rotate: -12 + (i * 7) % 24 }, { y: -80 * (1 + i % 3), rotate: 12 - (i * 5) % 24, ease: 'none',
+      scrollTrigger: { trigger: hist, start: 'top bottom', end: 'bottom top', scrub: true } });
+  });
+
+  addEventListener('load', () => ScrollTrigger.refresh());
+})();
+</script>
+<script>
+/* nenhuma palavra sozinha na última linha: as duas últimas palavras de cada texto ficam juntas */
+(() => {
+  document.querySelectorAll('p, blockquote, dd').forEach(el => {
+    const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement.closest('cite') ? 2 : (n.nodeValue.trim() ? 1 : 2) });
+    let last = null; while (w.nextNode()) last = w.currentNode;
+    if (!last) return;
+    const v = last.nodeValue.replace(/\s+$/, ''), i = v.lastIndexOf(' ');
+    if (i > 0 && v.length - i < 18) last.nodeValue = v.slice(0, i) + '\u00A0' + v.slice(i + 1) + last.nodeValue.slice(v.length);
+  });
+})();
+</script>
+<script>
+/* ---------- carrinho ----------
+   Fluxo combinado com quem vai ligar a loja: dados -> frete -> página de pagamento da InfinitePay.
+   Para ligar de verdade, defina window.LOJA antes deste script:
+     preco: valor do livro; exemplo: false
+     frete(cep, qtd) -> Promise<[{id, nome, prazo, valor}]>   (Melhor Envio)
+     pagar(pedido)   -> Promise<url>                           (link de pagamento da InfinitePay) */
+(() => {
+  const L = Object.assign({ preco: 49.9, exemplo: true }, window.LOJA || {});
+  const $ = s => document.querySelector(s);
+  const box = $('#carrinho'), form = $('#carForm'), erro = $('#carErro'), segue = $('#carSegue'), volta = $('#carVoltar');
+  const real = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  let passo = 1, qtd = 1, fretes = [], quemAbriu = null;
+
+  $('#carPreco').textContent = real(L.preco);
+  $('#carExemplo').hidden = !L.exemplo;
+
+  const mostra = n => {
+    passo = n; erro.textContent = '';
+    form.querySelectorAll('.car-passo').forEach(p => p.hidden = +p.dataset.passo !== n);
+    box.querySelectorAll('.car-passos span').forEach((s, i) => s.classList.toggle('on', i < n));
+    volta.hidden = n === 1;
+    segue.textContent = n === 3 ? 'Ir para o pagamento' : 'Continuar';
+    const f = form.querySelector(`[data-passo="${n}"] input`); if (f && n === 2) f.focus();
+  };
+  const abre = e => {
+    e.preventDefault(); quemAbriu = e.currentTarget;
+    box.hidden = false; document.documentElement.style.overflow = 'hidden';
+    requestAnimationFrame(() => requestAnimationFrame(() => box.classList.add('aberto')));
+    mostra(1); segue.focus();
+  };
+  const fecha = () => {
+    box.classList.remove('aberto'); document.documentElement.style.overflow = '';
+    setTimeout(() => { box.hidden = true; }, 240);
+    if (quemAbriu) quemAbriu.focus();
+  };
+  document.querySelectorAll('[data-carrinho]').forEach(b => b.addEventListener('click', abre));
+  box.querySelectorAll('[data-fecha]').forEach(b => b.addEventListener('click', fecha));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !box.hidden) fecha(); });
+
+  box.querySelectorAll('[data-qtd]').forEach(b => b.addEventListener('click', () => {
+    qtd = Math.min(20, Math.max(1, qtd + +b.dataset.qtd)); $('#carQtd').textContent = qtd;
+  }));
+
+  // máscaras simples
+  const so = v => v.replace(/\D/g, '');
+  const mask = (el, f) => el.addEventListener('input', () => { el.value = f(so(el.value)); });
+  mask($('#cCpf'), d => d.slice(0, 11).replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d{1,2})$/, '$1-$2'));
+  mask($('#cCep'), d => d.slice(0, 8).replace(/(\d{5})(\d)/, '$1-$2'));
+  mask($('#cTel'), d => d.slice(0, 11).replace(/^(\d{2})(\d)/, '($1) $2').replace(/(\d{5})(\d{1,4})$/, '$1-$2'));
+
+  // CEP preenche o endereço
+  $('#cCep').addEventListener('input', async e => {
+    const cep = so(e.target.value); if (cep.length !== 8) return;
+    try {
+      const r = await (await fetch(`https://viacep.com.br/ws/${cep}/json/`)).json();
+      if (r.erro) return;
+      $('#cRua').value = r.logradouro || $('#cRua').value; $('#cBairro').value = r.bairro || $('#cBairro').value;
+      $('#cCidade').value = r.localidade || ''; $('#cUf').value = r.uf || '';
+      $('#cNum').focus();
+    } catch (_) {}
+  });
+
+  const cpfOk = c => { c = so(c); if (c.length !== 11 || /^(\d)\1+$/.test(c)) return false;
+    const dv = n => { let s = 0; for (let i = 0; i < n; i++) s += +c[i] * (n + 1 - i); const r = (s * 10) % 11; return r === 10 ? 0 : r; };
+    return dv(9) === +c[9] && dv(10) === +c[10]; };
+  const valida = () => {
+    let ok = true;
+    form.querySelectorAll('[data-passo="2"] input').forEach(i => {
+      let bad = i.required && !i.value.trim();
+      if (i.name === 'cpf' && !bad) bad = !cpfOk(i.value);
+      if (i.name === 'email' && !bad) bad = !i.checkValidity();
+      if (i.name === 'cep' && !bad) bad = so(i.value).length !== 8;
+      i.setAttribute('aria-invalid', bad); if (bad && ok) { ok = false; i.focus(); }
+    });
+    if (!ok) erro.textContent = 'Confira os campos marcados.';
+    return ok;
+  };
+
+  const resumo = () => {
+    const f = fretes.find(x => x.id === (form.querySelector('[name=frete]:checked') || {}).value);
+    const livro = L.preco * qtd, fv = f ? f.valor : 0;
+    $('#carResumo').innerHTML = `<div><span>Livro × ${qtd}</span><span>${real(livro)}</span></div>
+      <div><span>Frete</span><span>${f ? real(fv) : '—'}</span></div>
+      <div class="tot"><span>Total</span><span>${real(livro + fv)}</span></div>`;
+  };
+  const calculaFrete = async () => {
+    const cep = so($('#cCep').value);
+    fretes = L.frete ? await L.frete(cep, qtd)
+      : [{ id: 'pac', nome: 'PAC', prazo: '6 a 9 dias úteis', valor: 18.9 }, { id: 'sedex', nome: 'SEDEX', prazo: '2 a 4 dias úteis', valor: 29.9 }];
+    $('#carFretes').innerHTML = fretes.map((f, i) => `<label class="frete"><input type="radio" name="frete" value="${f.id}" ${i ? '' : 'checked'}>
+      <span><b>${f.nome}</b><small>${f.prazo}</small></span><span class="v">${real(f.valor)}</span></label>`).join('');
+    $('#carFreteNota').textContent = L.frete ? '' : 'Valores de frete de exemplo: o cálculo real entra quando a loja for ligada ao Melhor Envio.';
+    form.querySelectorAll('[name=frete]').forEach(r => r.addEventListener('change', resumo));
+    resumo();
+  };
+
+  segue.addEventListener('click', async () => {
+    if (passo === 1) return mostra(2);
+    if (passo === 2) { if (!valida()) return; mostra(3); return calculaFrete(); }
+    const dados = Object.fromEntries(new FormData(form));
+    const pedido = { qtd, preco: L.preco, frete: fretes.find(f => f.id === dados.frete), cliente: dados };
+    if (!L.pagar) { erro.textContent = 'Aqui a pessoa segue para o pagamento na InfinitePay. Essa ligação entra quando a loja for configurada.'; return; }
+    segue.disabled = true; segue.textContent = 'Abrindo o pagamento…';
+    try { location.href = await L.pagar(pedido); }
+    catch (_) { erro.textContent = 'Não conseguimos abrir o pagamento agora. Tente de novo em instantes.'; segue.disabled = false; segue.textContent = 'Ir para o pagamento'; }
+  });
+  volta.addEventListener('click', () => mostra(passo - 1));
+})();
+</script>
+</body>
+</html>
